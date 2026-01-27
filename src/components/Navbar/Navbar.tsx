@@ -1,11 +1,10 @@
 import React from "react";
 import { Navbar, Nav, Container, FormControl } from "react-bootstrap";
-import { useTranslation } from "react-i18next";
+
 import "./Navbar.css";
 
 const Navigation: React.FC = () => {
-  const { i18n } = useTranslation();
-
+  
   return (
     <>
       {/* 1. Top Utility Bar (White) - Standard Flow */}
@@ -80,14 +79,7 @@ const Navigation: React.FC = () => {
                 <span>👤</span>
                 <span>🛒</span>
                 {/* <button className="btn btn-outline-light btn-sm rounded-pill px-3">English ⌵</button> */}
-                <select
-                  className="btn btn-outline-light btn-sm rounded-pill px-3 bg-transparent text-black"
-                  value={i18n.language}
-                  onChange={(e) => {
-                    i18n.changeLanguage(e.target.value);
-                    localStorage.setItem("lang", e.target.value);
-                  }}
-                >
+                <select className="btn btn-outline-light btn-sm rounded-pill px-3 bg-transparent text-black">
                   <option value="en">English</option>
                   <option value="es">Español</option>
                   <option value="hi">हिंदी</option>
